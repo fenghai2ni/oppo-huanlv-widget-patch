@@ -1,0 +1,92 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      orig_url:
+        description: '原版 com.heytap.headset APK 的直链（留空则用仓库根目录的 com.heytap.headset_*.apk）'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths:
+      - 'work/patch/**'
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 安装 Android SDK 工具
+        uses: android-actions/setup-android@v3
+
+      - name: 安装 build-tools 与 android-34
+        run: sdkmanager --install "build-tools;34.0.0" "platforms;android-34"
+
+      - name: 下载 apktool
+        run: |
+          mkdir -p tools
+          curl -sSL --retry 3 -o tools/apktool_2.11.1.jar \
+            https://github.com/iBotPeaches/Apktool/releases/download/v2.11.1/apktool_2.11.1.jar
+          ls -la tools/apktool_2.11.1.jar
+
+      - name: 准备原版 APK
+        run: |
+          set -e
+          if [ -n "${{ inputs.orig_url }}" ]; then
+            echo "从链接下载原版 APK"
+            curl -sSL --retry 3 -o orig.apk "${{ inputs.orig_url }}"
+          else
+            SRC=$(ls com.heytap.headset_*.apk 2>/dev/null | head -1 || true)
+            if [ -z "$SRC" ]; then
+              echo "::error::仓库根目录没有 com.heytap.headset_*.apk，也没有提供 orig_url"
+              exit 1
+            fi
+            cp "$SRC" orig.apk
+          fi
+          ls -la orig.apk
+
+      - name: 反编译原版 APK
+        run: java -jar tools/apktool_2.11.1.jar d -f -o work/orig orig.apk
+
+      - name: 应用补丁
+        run: python3 work/patch/apply.py
+
+      - name: 还原签名密钥
+        env:
+          KS: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          mkdir -p .build
+          if [ -n "$KS" ]; then
+            printf '%s' "$KS" | base64 -d > .build/hl.keystore
+            echo "已使用仓库密钥 KEYSTORE_B64"
+          else
+            echo "未配置 KEYSTORE_B64，构建时会生成临时密钥（换构建无法覆盖升级）"
+          fi
+
+      - name: 构建
+        run: |
+          export BUILD="$GITHUB_WORKSPACE/.build"
+          export TOOLS="$GITHUB_WORKSPACE/tools"
+          export BT="$ANDROID_HOME/build-tools/34.0.0"
+          bash work/patch/build.sh
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: huanlv-widget-apk
+          path: 欢律小组件.apk
+          if-no-files-found: error

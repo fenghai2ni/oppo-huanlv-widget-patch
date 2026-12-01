@@ -295,6 +295,28 @@ bash work/patch/build.sh
 > 注意：`build.sh` 里写死了 `/d/hlbuild` 作为回编译目录，因为 **aapt2 不支持中文路径**。
 > 换机器的话改一下脚本顶部的 `BUILD=` 变量即可。
 
+### 5. 在线构建（GitHub Actions）
+
+仓库自带 `.github/workflows/build.yml`，可以在云端打包，不用本地装工具链。
+
+**但 CI 需要原版 APK 作为输入**，二选一：
+
+| 方式 | 做法 |
+|---|---|
+| 仓库内提供 | 把 `com.heytap.headset_*.apk` 放到仓库根目录（会公开分发 OPPO 的安装包） |
+| 临时给链接 | 触发时在 `orig_url` 填一个直链，CI 会下载它（推荐，APK 不进仓库） |
+
+触发方式：Actions → **Build APK** → Run workflow。
+
+产物在运行页面的 Artifacts 里（`huanlv-widget-apk`），保留 90 天。
+
+**签名密钥**：CI 默认生成临时密钥，每次构建签名都不同，装不上去覆盖升级。
+要固定签名的话，把本地 keystore 转成 base64 存到仓库 Secret `KEYSTORE_B64`：
+
+```bash
+base64 -w0 hl.keystore   # 输出粘到 Settings → Secrets → KEYSTORE_B64
+```
+
 ---
 
 ## 七、目录结构
