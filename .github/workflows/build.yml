@@ -106,6 +106,20 @@ jobs:
       - name: 应用补丁
         run: python3 work/patch/apply.py
 
+      - name: 还原签名密钥
+        env:
+          KS: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          mkdir -p .build
+          if [ -n "$KS" ]; then
+            printf '%s' "$KS" | base64 -d > .build/hl.keystore
+            echo "已从 KEYSTORE_B64 Secret 还原签名密钥"
+          elif [ -f work/patch/hl.keystore.b64 ]; then
+            echo "使用仓库内的 work/patch/hl.keystore.b64（构建时自动还原）"
+          else
+            echo "::warning::没有签名密钥，将生成临时密钥，产物无法覆盖升级"
+          fi
+
       - name: 构建
         run: |
           export BUILD="$GITHUB_WORKSPACE/.build"
