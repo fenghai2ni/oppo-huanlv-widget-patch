@@ -68,7 +68,7 @@ public final class Ui {
                 rv.setViewVisibility(idCorner, View.GONE);
             } else {
                 rv.setViewVisibility(idCorner, View.VISIBLE);
-                bindButton(c, rv, idCorner, corner, idx, -1);
+                bindButton(c, rv, idCorner, corner, idx, -1, false);
             }
         }
 
@@ -82,7 +82,7 @@ public final class Ui {
                 continue;
             }
             rv.setViewVisibility(id, View.VISIBLE);
-            bindButton(c, rv, id, entries.get(i), idx, i);
+            bindButton(c, rv, id, entries.get(i), idx, i, compact);
         }
 
         int idRoute = Res.view(c, "hl_btn_route");
@@ -102,9 +102,10 @@ public final class Ui {
     }
 
     private static void bindButton(Context c, RemoteViews rv, int viewId,
-                                   Prefs.Entry e, int currentIdx, int slot) {
+                                   Prefs.Entry e, int currentIdx, int slot,
+                                   boolean compact) {
         boolean active = (e.index >= 0 && e.index == currentIdx);
-        rv.setTextViewText(viewId, e.label);
+        rv.setTextViewText(viewId, wrapLabel(e.label, compact));
 
         int bgOn = Res.drawable(c, "hl_btn_on");
         int bgOff = Res.drawable(c, "hl_btn_off");
@@ -119,6 +120,13 @@ public final class Ui {
             rv.setTextColor(viewId, col);
         }
         rv.setOnClickPendingIntent(viewId, modeIntent(c, slot, e.index));
+    }
+
+    /** 紧凑布局里按钮很窄：超过两个字就断成两行（每行两个字） */
+    private static String wrapLabel(String label, boolean compact) {
+        if (!compact || label == null) return label;
+        if (label.length() <= 2) return label;
+        return label.substring(0, 2) + "\n" + label.substring(2);
     }
 
     private static String statusText(Context c, boolean connected, int idx) {
