@@ -1,5 +1,10 @@
 # 欢律小组件（com.heytap.headset 17.6.5 补丁版）
 
+[![Compile Check](https://github.com/fenghai2ni/oppo-huanlv-widget-patch/actions/workflows/ci.yml/badge.svg)](https://github.com/fenghai2ni/oppo-huanlv-widget-patch/actions/workflows/ci.yml)
+[![Build APK](https://github.com/fenghai2ni/oppo-huanlv-widget-patch/actions/workflows/build.yml/badge.svg)](https://github.com/fenghai2ni/oppo-huanlv-widget-patch/actions/workflows/build.yml)
+
+仓库：<https://github.com/fenghai2ni/oppo-huanlv-widget-patch>
+
 在原版「欢律」APK 内部植入了桌面小组件 + 常驻通知，用于**不打开 App 就能看电量、切降噪模式**，并在**每次连上耳机后自动恢复上次设定的模式**。
 
 成品：`欢律小组件.apk`（27.2 MB，已用 v2/v3 签名）

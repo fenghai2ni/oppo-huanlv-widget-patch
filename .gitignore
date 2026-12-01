@@ -20,3 +20,6 @@ com.heytap.headset_*.apk
 # 工作区元数据与反编译备份（含 OPPO 原始代码）
 .workbuddy-ai/
 work/patch/backup/
+
+# CI 编译产物
+build/
