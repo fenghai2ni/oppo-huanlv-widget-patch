@@ -259,9 +259,10 @@ E.x(密文, T.b(context))          → 解出 API 凭证
 仓库里**不含**原版 APK、反编译产物和构建工具链（体积太大，且原版 App 属于 OPPO）。
 只保留自己写的代码、资源、构建脚本和补丁脚本。复现步骤：
 
-### 1. 准备原版 APK
+### 1. 原版 APK
 
-自行获取 `com.heytap.headset` 的原版安装包（本项目基于 **17.6.5**）。
+仓库根目录已包含 `com.heytap.headset_17.6.5.apk`（26MB），直接用它即可。
+换别的版本就替换这个文件，并确认 `work/patch` 里的补丁路径仍然匹配。
 
 ### 2. 准备工具链
 
@@ -308,9 +309,9 @@ bash work/patch/build.sh
 
 | 方式 | 做法 |
 |---|---|
-| 仓库内提供 | 把 `com.heytap.headset_*.apk` 放到仓库根目录（会公开分发 OPPO 的安装包） |
-| Secret 存链接 | Settings → Secrets → `ORIG_APK_URL` 存一个直链，之后点一次就能构建（推荐） |
-| 临时给链接 | 触发时在 `orig_url` 填直链，优先级高于 Secret |
+| 仓库内文件（当前） | 根目录的 `com.heytap.headset_17.6.5.apk`，直接 Run workflow 即可 |
+| Secret 存链接 | Settings → Secrets → `ORIG_APK_URL` 存直链，适合换版本而不想改仓库 |
+| 临时给链接 | 触发时在 `orig_url` 填直链，优先级最高 |
 
 优先级：`orig_url` 输入 > `ORIG_APK_URL` Secret > 仓库根目录的 APK 文件。
 

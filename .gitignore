@@ -14,9 +14,6 @@ analysis/
 .DS_Store
 Thumbs.db
 
-# 原版 APK：属于 OPPO 的安装包，不作为分发内容入库
-com.heytap.headset_*.apk
-
 # 工作区元数据与反编译备份（含 OPPO 原始代码）
 .workbuddy-ai/
 work/patch/backup/
