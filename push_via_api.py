@@ -41,6 +41,7 @@ FILES = [
     "work/patch/hl.keystore.b64",
     "RELEASE_NOTES.md",
     "README.md",
+    "push_via_api.py",
 ]
 
 
