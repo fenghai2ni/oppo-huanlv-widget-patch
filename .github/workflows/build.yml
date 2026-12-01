@@ -1,17 +1,13 @@
 name: Build APK
 
 on:
+  # 只保留手动触发：仓库里不放原版 APK，push 自动构建必然失败
   workflow_dispatch:
     inputs:
       orig_url:
         description: '原版 com.heytap.headset APK 的直链（留空则用仓库根目录的 com.heytap.headset_*.apk）'
         required: false
         default: ''
-  push:
-    branches: [main]
-    paths:
-      - 'work/patch/**'
-      - '.github/workflows/build.yml'
 
 permissions:
   contents: read
