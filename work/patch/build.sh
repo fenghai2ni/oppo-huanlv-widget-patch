@@ -58,9 +58,21 @@ ZIPALIGN="${ZIPALIGN:-$BT/zipalign}"
 [ -x "$ZIPALIGN" ] || ZIPALIGN="$BT/zipalign.exe"
 APKSIGNER="${APKSIGNER:-$BT/lib/apksigner.jar}"
 
-KEYSTORE="${KEYSTORE:-$BUILD/hl.keystore}"
 KS_PASS="${KS_PASS:-hl123456}"
 KEY_ALIAS="${KEY_ALIAS:-hl}"
+
+# 签名密钥：优先仓库内文件，其次 base64 还原，最后才现场生成
+if [ -z "$KEYSTORE" ]; then
+  if [ -f "$PROJ/hl.keystore" ]; then
+    KEYSTORE="$PROJ/hl.keystore"
+  else
+    KEYSTORE="$BUILD/hl.keystore"
+    if [ ! -f "$KEYSTORE" ] && [ -f "$PROJ/hl.keystore.b64" ]; then
+      base64 -d "$PROJ/hl.keystore.b64" > "$KEYSTORE"
+      echo "   已从 hl.keystore.b64 还原签名密钥"
+    fi
+  fi
+fi
 
 for f in "$APKTOOL" "$AJ" "$R8" "$APKSIGNER"; do
   [ -f "$f" ] || { echo "缺少依赖: $f" >&2; exit 1; }
@@ -117,6 +129,8 @@ if [ ! -f "$KEYSTORE" ]; then
   keytool -genkeypair -keystore "$KEYSTORE" -storepass "$KS_PASS" -keypass "$KS_PASS" \
           -alias "$KEY_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 \
           -dname "CN=HL Buds, OU=HL, O=HL, L=NA, ST=NA, C=CN"
+else
+  echo "   使用密钥: $KEYSTORE"
 fi
 
 "$ZIPALIGN" -p -f 4 "$BUILD/out/merged.apk" "$BUILD/out/aligned.apk"

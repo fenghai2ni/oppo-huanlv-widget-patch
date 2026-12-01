@@ -315,6 +315,9 @@ bash work/patch/build.sh
 
 优先级：`orig_url` 输入 > `ORIG_APK_URL` Secret > 仓库根目录的 APK 文件。
 
+链接下载到的文件如果校验不通过（不是 zip / 小于 5MB），**会自动回退到仓库里的文件**，
+不会因为一个坏链接就中断构建。所以即使配错了 Secret 也能正常出包。
+
 > **必须是直链。** 网盘分享页（蓝奏云、123pan、阿里云盘等）、需要登录的链接、GitHub 的
 > Release 网页地址，下载回来都是 HTML 而不是 APK，CI 会报 `zip END header not found`。
 >

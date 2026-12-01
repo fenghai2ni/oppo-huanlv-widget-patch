@@ -1,16 +1,20 @@
 name: Build APK
 
 on:
-  # 只保留手动触发：仓库里不放原版 APK，push 自动构建必然失败
+  # 只保留手动触发：需要原版 APK 作为输入
   workflow_dispatch:
     inputs:
       orig_url:
-        description: '原版 com.heytap.headset APK 的直链（留空则用仓库根目录的 com.heytap.headset_*.apk）'
+        description: '原版 APK 直链（留空则用仓库根目录的 com.heytap.headset_*.apk）'
+        required: false
+        default: ''
+      tag:
+        description: 'Release 标签名（留空则用 v17.6.5-widget.<构建序号>）'
         required: false
         default: ''
 
 permissions:
-  contents: read
+  contents: write   # 创建 Release 需要
 
 jobs:
   build:
@@ -45,62 +49,62 @@ jobs:
           INPUT_URL: ${{ inputs.orig_url }}
         run: |
           set -e
+
+          # 判断是不是一个可用的 APK：大小 > 5MB 且文件头是 PK
+          valid_apk() {
+            [ -f "$1" ] || return 1
+            sz=$(stat -c%s "$1" 2>/dev/null || echo 0)
+            [ "$sz" -ge 5000000 ] || return 1
+            mg=$(head -c 2 "$1" || true)
+            [ "$mg" = "PK" ] || return 1
+            return 0
+          }
+
           URL="${INPUT_URL:-$SECRET_URL}"
+          OK=0
+
           if [ -n "$URL" ]; then
-            echo "下载地址: $URL"
-            if ! curl -fsSL --retry 3 --retry-delay 2 -o orig.apk "$URL"; then
-              echo "::error::下载失败。检查链接是否能直接访问（HTTP 错误 / 需要登录 / 已过期）"
-              exit 1
+            echo "尝试从链接下载: $URL"
+            rm -f orig.apk
+            if curl -fsSL --retry 2 --retry-delay 2 -o orig.apk "$URL"; then
+              if valid_apk orig.apk; then
+                echo "链接可用，使用下载的文件"
+                OK=1
+              else
+                echo "::warning::下载到的不是有效 APK（多半是网盘分享页/登录页/404），改用仓库内的文件"
+                echo "--- 文件开头 160 字节 ---"
+                head -c 160 orig.apk | tr -cd '[:print:]\n' || true
+                echo
+              fi
+            else
+              echo "::warning::下载失败（HTTP 错误或网络问题），改用仓库内的文件"
             fi
-          else
+          fi
+
+          if [ "$OK" = "0" ]; then
             SRC=$(ls com.heytap.headset_*.apk 2>/dev/null | head -1 || true)
             if [ -z "$SRC" ]; then
-              echo "::error::没有原版 APK：请把 com.heytap.headset_*.apk 放到仓库根目录，或配置 Secret ORIG_APK_URL，或触发时填 orig_url"
+              echo "::error::没有可用的原版 APK：链接不可用，仓库里也没有 com.heytap.headset_*.apk"
               exit 1
             fi
             echo "使用仓库内的 $SRC"
             cp "$SRC" orig.apk
           fi
 
-          SIZE=$(stat -c%s orig.apk 2>/dev/null || echo 0)
-          echo "文件大小: $SIZE 字节"
-          ls -la orig.apk
-
-          MAGIC=$(head -c 2 orig.apk || true)
-          if [ "$MAGIC" != "PK" ]; then
-            echo "::error::下载到的不是 APK（缺少 zip 头 PK）。这个链接返回的很可能是网盘分享页 / 登录页 / 404 页面，必须是能直接下载文件的直链。"
-            echo "--- 文件开头 200 字节 ---"
-            head -c 200 orig.apk | tr -cd '[:print:]\n' || true
-            echo
+          if ! valid_apk orig.apk; then
+            echo "::error::最终拿到的文件不是有效 APK"
             exit 1
           fi
 
-          if [ "$SIZE" -lt 5000000 ]; then
-            echo "::error::文件只有 $SIZE 字节，不是完整的 APK（正常应 20MB 以上）"
-            exit 1
-          fi
-
+          echo "文件大小: $(stat -c%s orig.apk) 字节"
           echo "--- APK 内容前几项 ---"
           unzip -l orig.apk | head -12 || true
-          echo "校验通过：$SIZE 字节的 zip 包"
 
       - name: 反编译原版 APK
         run: java -jar tools/apktool_2.11.1.jar d -f -o work/orig orig.apk
 
       - name: 应用补丁
         run: python3 work/patch/apply.py
-
-      - name: 还原签名密钥
-        env:
-          KS: ${{ secrets.KEYSTORE_B64 }}
-        run: |
-          mkdir -p .build
-          if [ -n "$KS" ]; then
-            printf '%s' "$KS" | base64 -d > .build/hl.keystore
-            echo "已使用仓库密钥 KEYSTORE_B64"
-          else
-            echo "未配置 KEYSTORE_B64，构建时会生成临时密钥（换构建无法覆盖升级）"
-          fi
 
       - name: 构建
         run: |
@@ -115,3 +119,26 @@ jobs:
           name: huanlv-widget-apk
           path: 欢律小组件.apk
           if-no-files-found: error
+
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          TAG="${{ inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            TAG="v17.6.5-widget.${{ github.run_number }}"
+          fi
+          echo "Release 标签: $TAG"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "标签已存在，覆盖上传产物"
+            gh release upload "$TAG" "欢律小组件.apk" --clobber
+          else
+            gh release create "$TAG" "欢律小组件.apk" \
+              --title "欢律小组件 $TAG" \
+              --notes-file RELEASE_NOTES.md \
+              --target "$GITHUB_SHA"
+          fi
+
+          gh release view "$TAG" --json url -q .url
