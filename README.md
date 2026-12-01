@@ -365,3 +365,19 @@ tools/                 # 工具链（.gitignore 排除）
 ```
 
 签名密钥请自行生成并**备份**，换密钥后无法覆盖升级。
+
+---
+
+## 八、推送代码（github.com 连不上时）
+
+如果 `git push` 报 `Failed to connect to github.com:443`，说明 github.com 被网络阻断，
+但 `api.github.com` 一般还能访问。这时用 REST API 推送：
+
+```bash
+set GITHUB_TOKEN=ghp_xxx
+python push_via_api.py
+```
+
+token 用 Fine-grained 类型，仓库选 `oppo-huanlv-widget-patch`，
+权限勾 **Contents: Read and write**。脚本会逐文件比对 SHA 后更新，
+token 只在你的机器和 api.github.com 之间，不经过任何第三方代理。
