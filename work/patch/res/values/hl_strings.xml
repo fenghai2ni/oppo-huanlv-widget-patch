@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hl_app_name">欢律小组件</string>
+    <string name="hl_widget_desc">耳机电量与降噪模式控制</string>
+    <string name="hl_notif_channel">耳机控制</string>
+</resources>

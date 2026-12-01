@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通知折叠态（两行版）：第一行连接/电量，第二行前 4 个模式。留给通知卡片较高的系统 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hl_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="2dp"
+    android:paddingRight="2dp"
+    android:paddingTop="2dp"
+    android:paddingBottom="4dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="12dp"
+            android:layout_height="12dp"
+            android:src="@drawable/hl_ic_dark"
+            android:contentDescription="@string/hl_widget_desc" />
+
+        <TextView
+            android:id="@+id/hl_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="5dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
+            android:text="耳机" />
+
+        <TextView
+            android:id="@+id/hl_bat_l"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="5dp"
+            android:textSize="10sp"
+            android:textColor="?android:attr/textColorPrimary"
+            android:alpha="0.75"
+            android:text="左 --" />
+
+        <TextView
+            android:id="@+id/hl_bat_r"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="5dp"
+            android:textSize="10sp"
+            android:textColor="?android:attr/textColorPrimary"
+            android:alpha="0.75"
+            android:text="右 --" />
+
+        <TextView
+            android:id="@+id/hl_bat_c"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="5dp"
+            android:textSize="10sp"
+            android:textColor="?android:attr/textColorPrimary"
+            android:alpha="0.75"
+            android:text="盒 --" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="6dp">
+
+        <TextView
+            android:id="@+id/hl_btn_0"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:layout_marginRight="4dp"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="11sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+
+        <TextView
+            android:id="@+id/hl_btn_1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:layout_marginRight="4dp"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="11sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+
+        <TextView
+            android:id="@+id/hl_btn_2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:layout_marginRight="4dp"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="11sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+
+        <TextView
+            android:id="@+id/hl_btn_3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="11sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+    </LinearLayout>
+</LinearLayout>

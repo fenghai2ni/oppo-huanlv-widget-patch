@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="hl_accent">#FFFFFFFF</color>
+    <color name="hl_accent_bg">#FF2F6BFF</color>
+    <color name="hl_text">#FF12161C</color>
+    <color name="hl_text_dim">#FF8A9099</color>
+    <color name="hl_text_off">#FFC4C8CE</color>
+    <color name="hl_bg">#FFF4F6F9</color>
+    <color name="hl_divider">#12000000</color>
+</resources>

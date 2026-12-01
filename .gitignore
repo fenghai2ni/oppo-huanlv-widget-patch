@@ -1,0 +1,22 @@
+# 工具链（JDK / apktool / build-tools / r8），按 README 自行下载
+tools/
+
+# apktool 反编译产物：包含原版 App 全部代码，不入库
+work/orig/
+work/out/
+
+# 构建中间产物
+work/patch/build/
+
+# 本地分析脚本与临时文件
+analysis/
+*.log
+.DS_Store
+Thumbs.db
+
+# 原版 APK：属于 OPPO 的安装包，不作为分发内容入库
+com.heytap.headset_*.apk
+
+# 工作区元数据与反编译备份（含 OPPO 原始代码）
+.workbuddy-ai/
+work/patch/backup/

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 通知展开态：信息 + 6 个模式（两行三列） -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hl_root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="2dp"
+    android:paddingRight="2dp"
+    android:paddingTop="4dp"
+    android:paddingBottom="6dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="13dp"
+            android:layout_height="13dp"
+            android:src="@drawable/hl_ic_dark"
+            android:contentDescription="@string/hl_widget_desc" />
+
+        <TextView
+            android:id="@+id/hl_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="5dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="?android:attr/textColorPrimary"
+            android:text="耳机" />
+
+        <TextView
+            android:id="@+id/hl_bat_l"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="6dp"
+            android:textSize="11sp"
+            android:textColor="?android:attr/textColorPrimary"
+            android:alpha="0.75"
+            android:text="左 --" />
+
+        <TextView
+            android:id="@+id/hl_bat_r"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="6dp"
+            android:textSize="11sp"
+            android:textColor="?android:attr/textColorPrimary"
+            android:alpha="0.75"
+            android:text="右 --" />
+
+        <TextView
+            android:id="@+id/hl_bat_c"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="6dp"
+            android:textSize="11sp"
+            android:textColor="?android:attr/textColorPrimary"
+            android:alpha="0.75"
+            android:text="盒 --" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/hl_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:textSize="11sp"
+        android:textColor="?android:attr/textColorPrimary"
+        android:alpha="0.75"
+        android:text="当前：--" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="7dp">
+
+        <TextView
+            android:id="@+id/hl_btn_0"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:layout_marginRight="5dp"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="11sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+
+        <TextView
+            android:id="@+id/hl_btn_1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:layout_marginRight="5dp"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="11sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+
+        <TextView
+            android:id="@+id/hl_btn_2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="11sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="32dp"
+        android:orientation="horizontal"
+        android:layout_marginTop="5dp">
+
+        <TextView
+            android:id="@+id/hl_btn_3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:layout_marginRight="5dp"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="11sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+
+        <TextView
+            android:id="@+id/hl_btn_4"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:layout_marginRight="5dp"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="11sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+
+        <TextView
+            android:id="@+id/hl_btn_5"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="11sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+    </LinearLayout>
+</LinearLayout>

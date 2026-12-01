@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hl_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/hl_widget_bg"
+    android:paddingLeft="14dp"
+    android:paddingRight="14dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp">
+
+    <!-- 第一行：图标 + 名称 + 右上角角标模式 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:src="@drawable/hl_ic_dark"
+            android:contentDescription="@string/hl_widget_desc" />
+
+        <TextView
+            android:id="@+id/hl_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginLeft="6dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/hl_text"
+            android:text="耳机" />
+
+        <TextView
+            android:id="@+id/hl_btn_route"
+            android:layout_width="wrap_content"
+            android:layout_height="26dp"
+            android:layout_marginRight="6dp"
+            android:gravity="center"
+            android:paddingLeft="9dp"
+            android:paddingRight="9dp"
+            android:singleLine="true"
+            android:background="@drawable/hl_chip"
+            android:textSize="11sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="切回" />
+
+        <TextView
+            android:id="@+id/hl_btn_corner"
+            android:layout_width="52dp"
+            android:layout_height="26dp"
+            android:gravity="center"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="11sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="关闭" />
+    </LinearLayout>
+
+    <!-- 第二行：电量 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="3dp">
+
+        <TextView
+            android:id="@+id/hl_bat_l"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingRight="12dp"
+            android:textSize="10sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="左 --" />
+
+        <TextView
+            android:id="@+id/hl_bat_r"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingRight="12dp"
+            android:textSize="10sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="右 --" />
+
+        <TextView
+            android:id="@+id/hl_bat_c"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="10sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="盒 --" />
+    </LinearLayout>
+
+    <!-- 第三行：模式 1-3 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:layout_marginTop="9dp">
+
+        <TextView
+            android:id="@+id/hl_btn_0"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:layout_marginRight="7dp"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="12sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+
+        <TextView
+            android:id="@+id/hl_btn_1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:layout_marginRight="7dp"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="12sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+
+        <TextView
+            android:id="@+id/hl_btn_2"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="12sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+    </LinearLayout>
+
+    <!-- 第四行：模式 4-6 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:layout_marginTop="7dp">
+
+        <TextView
+            android:id="@+id/hl_btn_3"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:layout_marginRight="7dp"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="12sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+
+        <TextView
+            android:id="@+id/hl_btn_4"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:layout_marginRight="7dp"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="12sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+
+        <TextView
+            android:id="@+id/hl_btn_5"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:singleLine="true"
+            android:background="@drawable/hl_btn_off"
+            android:textSize="12sp"
+            android:textColor="@color/hl_text_dim"
+            android:text="—" />
+    </LinearLayout>
+</LinearLayout>
