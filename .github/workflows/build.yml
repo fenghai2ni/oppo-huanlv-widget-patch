@@ -47,17 +47,42 @@ jobs:
           set -e
           URL="${INPUT_URL:-$SECRET_URL}"
           if [ -n "$URL" ]; then
-            echo "从链接下载原版 APK"
-            curl -sSL --retry 3 -o orig.apk "$URL"
+            echo "下载地址: $URL"
+            if ! curl -fsSL --retry 3 --retry-delay 2 -o orig.apk "$URL"; then
+              echo "::error::下载失败。检查链接是否能直接访问（HTTP 错误 / 需要登录 / 已过期）"
+              exit 1
+            fi
           else
             SRC=$(ls com.heytap.headset_*.apk 2>/dev/null | head -1 || true)
             if [ -z "$SRC" ]; then
               echo "::error::没有原版 APK：请把 com.heytap.headset_*.apk 放到仓库根目录，或配置 Secret ORIG_APK_URL，或触发时填 orig_url"
               exit 1
             fi
+            echo "使用仓库内的 $SRC"
             cp "$SRC" orig.apk
           fi
+
+          SIZE=$(stat -c%s orig.apk 2>/dev/null || echo 0)
+          echo "文件大小: $SIZE 字节"
           ls -la orig.apk
+
+          MAGIC=$(head -c 2 orig.apk || true)
+          if [ "$MAGIC" != "PK" ]; then
+            echo "::error::下载到的不是 APK（缺少 zip 头 PK）。这个链接返回的很可能是网盘分享页 / 登录页 / 404 页面，必须是能直接下载文件的直链。"
+            echo "--- 文件开头 200 字节 ---"
+            head -c 200 orig.apk | tr -cd '[:print:]\n' || true
+            echo
+            exit 1
+          fi
+
+          if [ "$SIZE" -lt 5000000 ]; then
+            echo "::error::文件只有 $SIZE 字节，不是完整的 APK（正常应 20MB 以上）"
+            exit 1
+          fi
+
+          echo "--- APK 内容前几项 ---"
+          unzip -l orig.apk | head -12 || true
+          echo "校验通过：$SIZE 字节的 zip 包"
 
       - name: 反编译原版 APK
         run: java -jar tools/apktool_2.11.1.jar d -f -o work/orig orig.apk

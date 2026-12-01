@@ -314,6 +314,16 @@ bash work/patch/build.sh
 
 优先级：`orig_url` 输入 > `ORIG_APK_URL` Secret > 仓库根目录的 APK 文件。
 
+> **必须是直链。** 网盘分享页（蓝奏云、123pan、阿里云盘等）、需要登录的链接、GitHub 的
+> Release 网页地址，下载回来都是 HTML 而不是 APK，CI 会报 `zip END header not found`。
+>
+> 可用的直链举例：
+> - GitHub Release 里的附件地址（`https://github.com/<owner>/<repo>/releases/download/<tag>/xxx.apk`）
+> - 对象存储的公开地址（OSS / COS / S3，带签名或公开读）
+> - 自己的服务器直出文件
+>
+> 工作流会校验文件头（必须是 `PK`）和大小（> 5MB），不合格会直接报错并打印文件开头内容。
+
 触发方式：Actions → **Build APK** → Run workflow。
 
 产物在运行页面的 Artifacts 里（`huanlv-widget-apk`），保留 90 天。
