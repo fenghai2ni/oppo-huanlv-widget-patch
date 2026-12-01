@@ -304,7 +304,10 @@ bash work/patch/build.sh
 | 方式 | 做法 |
 |---|---|
 | 仓库内提供 | 把 `com.heytap.headset_*.apk` 放到仓库根目录（会公开分发 OPPO 的安装包） |
-| 临时给链接 | 触发时在 `orig_url` 填一个直链，CI 会下载它（推荐，APK 不进仓库） |
+| Secret 存链接 | Settings → Secrets → `ORIG_APK_URL` 存一个直链，之后点一次就能构建（推荐） |
+| 临时给链接 | 触发时在 `orig_url` 填直链，优先级高于 Secret |
+
+优先级：`orig_url` 输入 > `ORIG_APK_URL` Secret > 仓库根目录的 APK 文件。
 
 触发方式：Actions → **Build APK** → Run workflow。
 

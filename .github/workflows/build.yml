@@ -40,15 +40,19 @@ jobs:
           ls -la tools/apktool_2.11.1.jar
 
       - name: 准备原版 APK
+        env:
+          SECRET_URL: ${{ secrets.ORIG_APK_URL }}
+          INPUT_URL: ${{ inputs.orig_url }}
         run: |
           set -e
-          if [ -n "${{ inputs.orig_url }}" ]; then
+          URL="${INPUT_URL:-$SECRET_URL}"
+          if [ -n "$URL" ]; then
             echo "从链接下载原版 APK"
-            curl -sSL --retry 3 -o orig.apk "${{ inputs.orig_url }}"
+            curl -sSL --retry 3 -o orig.apk "$URL"
           else
             SRC=$(ls com.heytap.headset_*.apk 2>/dev/null | head -1 || true)
             if [ -z "$SRC" ]; then
-              echo "::error::仓库根目录没有 com.heytap.headset_*.apk，也没有提供 orig_url"
+              echo "::error::没有原版 APK：请把 com.heytap.headset_*.apk 放到仓库根目录，或配置 Secret ORIG_APK_URL，或触发时填 orig_url"
               exit 1
             fi
             cp "$SRC" orig.apk
